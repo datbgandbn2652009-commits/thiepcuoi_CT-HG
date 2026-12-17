@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f8f8f2" />
+    <meta name="description" content="Thiệp mời cưới" />
+    <title>Thiệp mời cưới</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #fbfaf6;
+        --ink: #30372a;
+        --muted: #747a6d;
+        --olive: #788263;
+        --olive-dark: #48513c;
+        --line: #d9ddcf;
+        --pale: #f1f2e9;
+        --serif: "Cormorant Garamond", Georgia, serif;
+        --sans: "Montserrat", Arial, sans-serif;
+        --script: "Great Vibes", cursive;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        min-width: 320px;
+        overflow-x: hidden;
+        background: #edece6;
+        color: var(--ink);
+        font-family: var(--sans);
+        font-weight: 300;
+        -webkit-text-size-adjust: 100%;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      a {
+        color: inherit;
+      }
+      .page {
+        width: min(100%, 560px);
+        min-height: 100vh;
+        margin: 0 auto;
+        overflow: hidden;
+        display: none;
+        background: var(--paper);
+        box-shadow: 0 0 38px #252b2012;
+      }
+      .page.is-open {
+        display: block;
+        animation: invitation-open 0.65s ease both;
+      }
+      .envelope-cover {
+        opacity: 1;
+        transform: scale(1);
+        transition:
+          opacity 0.55s ease,
+          transform 0.65s cubic-bezier(0.2, 0.75, 0.2, 1);
+      }
+      .envelope-cover.is-closing {
+        opacity: 0;
+        transform: scale(1.035);
+        pointer-events: none;
+      }
+      body.motion-ready .page .section:not(.hero) {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      body.motion-ready .page .section.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      body.motion-ready .hero .hero-photo-wrap,
+      body.motion-ready .hero .hero-top {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      body.motion-ready .hero.in-view .hero-photo-wrap,
+      body.motion-ready .hero.in-view .hero-top {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      body.motion-ready .hero.in-view .hero-photo-wrap {
+        transition-delay: 0.14s;
+      }
+      body.motion-ready .event-card,
+      body.motion-ready .page img {
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      body.motion-ready .event-card {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      body.motion-ready .in-view .event-card {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      body.motion-ready .in-view .event-card:nth-child(2) {
+        transition-delay: 0.13s;
+      }
+      body.motion-ready .page img {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      body.motion-ready .section.in-view img {
+        opacity: 1;
+        transform: none;
+      }
+      body.motion-ready .gallery-grid img:nth-child(2n) {
+        transition-delay: 0.1s;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        body.motion-ready .page .section,
+        body.motion-ready .page .section:not(.hero),
+        body.motion-ready .hero .hero-photo-wrap,
+        body.motion-ready .hero .hero-top,
+        body.motion-ready .event-card,
+        body.motion-ready .page img {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes invitation-open {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .envelope-cover {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: grid;
+        place-items: center;
+        padding: max(16px, env(safe-area-inset-top))
+          max(16px, env(safe-area-inset-right))
+          max(16px, env(safe-area-inset-bottom))
+          max(16px, env(safe-area-inset-left));
+        overflow-y: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overscroll-behavior: contain;
+        background: #eeeae1;
+      }
+      .letter-card {
+        position: relative;
+        width: min(100%, 390px);
+        min-height: 590px;
+        padding: 65px 28px 30px;
+        border: 1px solid #d8d0bd;
+        outline: 1px solid #e6e0d2;
+        outline-offset: -8px;
+        background: radial-gradient(ellipse at 50% 24%, #fffdf6 0, #f6f1e4 72%);
+        box-shadow: 0 20px 55px #302b201f;
+        text-align: center;
+      }
+      .letter-card::before,
+      .letter-card::after {
+        position: absolute;
+        right: 25px;
+        left: 25px;
+        height: 1px;
+        background: #d8d0bd;
+        content: "";
+      }
+      .letter-card::before {
+        top: 48%;
+      }
+      .letter-card::after {
+        top: 49%;
+        opacity: 0.48;
+      }
+      .letter-kicker {
+        margin: 0 0 22px;
+        color: #77715e;
+        font-size: 9px;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+      }
+      .letter-from {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0;
+        color: #493f34;
+        font: 400 clamp(28px, 7.5vw, 36px)/1.2 var(--script);
+        text-wrap: balance;
+      }
+      .letter-amp {
+        margin: -3px 0 -5px;
+        font-size: 0.72em;
+        line-height: 0.85;
+      }
+      .bride-name {
+        display: inline-block;
+        white-space: nowrap;
+      }
+      .letter-seal {
+        display: grid;
+        width: 58px;
+        height: 58px;
+        margin: 24px auto 16px;
+        place-items: center;
+        border: 1px solid #536348;
+        border-radius: 50%;
+        background: #71815d;
+        box-shadow:
+          inset 0 0 0 4px #71815d,
+          inset 0 0 0 5px #aeb79d;
+        color: #f4f0df;
+        font: 400 23px var(--serif);
+      }
+      .letter-invite-label {
+        display: block;
+        margin: 0 0 5px;
+        color: #6f6b5e;
+        font: 400 26px var(--script);
+      }
+      .letter-input {
+        display: block;
+        width: 100%;
+        padding: 10px 5px 9px;
+        border: 0;
+        border-bottom: 1px solid #d8d0bd;
+        border-radius: 0;
+        outline: 0;
+        background: #f7f2e7;
+        box-shadow: none;
+        color: #493f34;
+        font: 400 21px var(--serif);
+        text-align: center;
+      }
+      .letter-input:focus {
+        border-bottom-color: #d8d0bd;
+        outline: none;
+        box-shadow: none;
+      }
+      .letter-input:-webkit-autofill,
+      .letter-input:-webkit-autofill:hover,
+      .letter-input:-webkit-autofill:focus {
+        -webkit-text-fill-color: #493f34;
+        -webkit-box-shadow: 0 0 0 1000px #f7f2e7 inset;
+        box-shadow: 0 0 0 1000px #f7f2e7 inset;
+        border-bottom-color: #d8d0bd;
+        transition: background-color 99999s ease-out;
+      }
+      .letter-input::placeholder {
+        color: #aaa493;
+        opacity: 1;
+      }
+      .letter-open {
+        position: relative;
+        z-index: 1;
+        margin-top: 27px;
+        padding: 12px 27px;
+        min-height: 44px;
+        border: 1px solid #7b8268;
+        background: #727e61;
+        color: #fffdf7;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .letter-open:hover {
+        background: #566347;
+      }
+      .letter-footnote {
+        position: relative;
+        z-index: 1;
+        margin: 19px 0 0;
+        color: #898474;
+        font: italic 14px var(--serif);
+      }
+      @media (max-width: 420px) {
+        .letter-card {
+          min-height: 550px;
+          padding-top: 54px;
+        }
+      }
+      .section {
+        position: relative;
+        padding: 76px 28px;
+        text-align: center;
+      }
+      .eyebrow {
+        margin: 0 0 15px;
+        color: var(--olive);
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      h2 {
+        margin-bottom: 18px;
+        font: 500 42px/1.05 var(--serif);
+        letter-spacing: 0.035em;
+      }
+      .script {
+        font-family: var(--script);
+        font-weight: 400;
+      }
+      .floral {
+        position: absolute;
+        width: 116px;
+        height: 150px;
+        color: #7f8b68;
+        opacity: 0.62;
+        pointer-events: none;
+      }
+      .floral.top-right {
+        top: 4px;
+        right: -6px;
+        transform: rotate(10deg);
+      }
+      .floral.bottom-left {
+        bottom: 0;
+        left: -18px;
+        transform: rotate(188deg);
+      }
+      .floral path,
+      .floral ellipse {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.2;
+        stroke-linecap: round;
+      }
+      .hero {
+        display: flex;
+        min-height: 790px;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 48px 25px 38px;
+        background: var(--paper);
+      }
+      .hero-top {
+        position: relative;
+        z-index: 1;
+      }
+      .hero-top .eyebrow {
+        margin-bottom: 17px;
+      }
+      .hero-title {
+        margin: 0;
+        font: 400 clamp(48px, 13vw, 72px)/0.95 var(--script);
+        color: var(--olive-dark);
+      }
+      .hero-and {
+        margin: 2px 0;
+        color: var(--olive);
+        font: 400 28px/1 var(--script);
+      }
+      .hero-date {
+        margin: 17px 0 0;
+        font: 400 25px/1.05 var(--serif);
+        letter-spacing: 0.07em;
+      }
+      .hero-photo-wrap {
+        position: relative;
+        width: min(100%, 360px);
+        margin: 8px auto 0;
+        padding: 9px;
+        border: 1px solid var(--line);
+        border-radius: 47% 47% 4px 4px;
+      }
+      .hero-photo {
+        display: block;
+        width: 100%;
+        height: 390px;
+        object-fit: cover;
+        object-position: center 32%;
+        border-radius: 46% 46% 2px 2px;
+      }
+      .intro {
+        padding-top: 64px;
+        padding-bottom: 62px;
+      }
+      .intro .script {
+        margin-bottom: 5px;
+        color: var(--olive);
+        font-size: 39px;
+      }
+      .intro-copy {
+        max-width: 390px;
+        margin: 12px auto 0;
+        color: var(--muted);
+        font: 400 17px/1.8 var(--serif);
+      }
+      .couple-names {
+        margin: 20px 0;
+        font: 400 clamp(40px, 10vw, 58px)/1.05 var(--script);
+        color: var(--olive-dark);
+      }
+      .names-amp {
+        margin: 0 10px;
+        color: var(--olive);
+        font: 400 24px var(--serif);
+      }
+      .event {
+        background: linear-gradient(
+          180deg,
+          var(--paper),
+          #f6f6ef 50%,
+          var(--paper)
+        );
+      }
+      .event-list {
+        display: grid;
+        gap: 15px;
+        margin: 30px auto 0;
+        text-align: center;
+      }
+      .event-card {
+        padding: 24px 18px;
+        border: 1px solid #cdd3c0;
+        border-radius: 4px 34px 4px 34px;
+        background: #fbfbf7d9;
+      }
+      .event-card h3 {
+        margin-bottom: 13px;
+        color: var(--olive-dark);
+        font: 500 14px var(--sans);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .event-time {
+        margin-bottom: 4px;
+        font: 400 18px var(--serif);
+      }
+      .event-date {
+        margin-bottom: 10px;
+        font: 500 21px var(--serif);
+        letter-spacing: 0.17em;
+      }
+      .event-place {
+        margin: 0;
+        color: var(--muted);
+        font: 400 15px/1.65 var(--serif);
+      }
+      .map {
+        padding-top: 60px;
+      }
+      .map-card {
+        margin: 24px auto 0;
+        padding: 10px;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+      .map-placeholder {
+        display: grid;
+        min-height: 220px;
+        place-items: center;
+        padding: 20px;
+        background: repeating-linear-gradient(
+          35deg,
+          #edf0e7 0 22px,
+          #e6eadf 22px 24px
+        );
+        color: var(--olive-dark);
+        font: 400 18px/1.5 var(--serif);
+      }
+      .map-link,
+      .submit-button {
+        display: inline-block;
+        margin-top: 18px;
+        padding: 12px 24px;
+        border: 0;
+        border-radius: 2px;
+        background: var(--olive-dark);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.13em;
+        text-decoration: none;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .gallery {
+        padding-bottom: 45px;
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-top: 25px;
+      }
+      .gallery-grid img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 2 / 3;
+        object-fit: contain;
+      }
+      .thank-you {
+        padding-top: 55px;
+        padding-bottom: 72px;
+        background: #f4f5ee;
+      }
+      .thank-you h2 {
+        margin-bottom: 8px;
+        font-size: 47px;
+      }
+      .thank-you .script {
+        margin-bottom: 0;
+        color: var(--olive);
+        font-size: 29px;
+      }
+      .thank-photo {
+        display: block;
+        width: min(100%, 360px);
+        height: auto;
+        aspect-ratio: 2 / 3;
+        margin: 24px auto;
+        object-fit: contain;
+      }
+      .footer-note {
+        margin-bottom: 0;
+        color: var(--muted);
+        font: italic 17px/1.6 var(--serif);
+      }
+      .back-top {
+        position: fixed;
+        right: max(16px, calc((100vw - 560px) / 2 + 16px));
+        bottom: max(16px, env(safe-area-inset-bottom));
+        z-index: 5;
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border: 1px solid var(--olive);
+        border-radius: 50%;
+        background: #fbfaf6e8;
+        color: var(--olive-dark);
+        text-decoration: none;
+        font-size: 19px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .back-top.visible {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      @media (min-width: 700px) {
+        .page {
+          margin: 28px auto;
+        }
+        .hero {
+          min-height: 850px;
+        }
+      }
+      @media (max-width: 380px) {
+        .section {
+          padding-right: 18px;
+          padding-left: 18px;
+        }
+        .hero {
+          padding-right: 18px;
+          padding-left: 18px;
+        }
+        .hero-photo-wrap {
+          width: min(100%, 310px);
+        }
+        .hero-photo {
+          height: clamp(250px, 54svh, 330px);
+        }
+      }
+      @media (max-width: 560px) {
+        .page {
+          width: 100%;
+          box-shadow: none;
+        }
+        .section {
+          padding-top: clamp(52px, 11vw, 76px);
+          padding-bottom: clamp(52px, 11vw, 76px);
+        }
+        .hero {
+          min-height: max(700px, 100svh);
+        }
+        .gallery-grid {
+          gap: 8px;
+        }
+      }
+      @media (max-width: 560px) and (max-height: 620px) {
+        .envelope-cover {
+          place-items: start center;
+        }
+        .letter-card {
+          margin-top: 0;
+          margin-bottom: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section
+      class="envelope-cover"
+      id="envelope-cover"
+      aria-label="Bì thư thiệp cưới"
+    >
+      <form class="letter-card" id="letter-form">
+        <p class="letter-kicker">A love letter from</p>
+        <p class="letter-from">
+          <span>Chu Trường</span>
+          <span class="letter-amp">&amp;</span>
+          <span class="bride-name">Hồng Gấm</span>
+        </p>
+        <div class="letter-seal" aria-hidden="true">♡</div>
+        <label class="letter-invite-label" for="guest-input"
+          >Trân trọng kính mời</label
+        >
+        <input
+          class="letter-input"
+          id="guest-input"
+          name="guest"
+          maxlength="80"
+          placeholder="Tên khách mời"
+          autocomplete="name"
+          required
+        />
+        <button class="letter-open" type="submit">Mở thiệp</button>
+        <p class="letter-footnote">Một lời mời nhỏ, gửi đến bạn</p>
+      </form>
+    </section>
+    <main class="page" id="top">
+      <section class="section hero" aria-label="Thiệp mời cưới">
+        <svg class="floral top-right" viewBox="0 0 120 160" aria-hidden="true">
+          <path
+            d="M108 4C83 29 78 60 62 79S29 115 12 154M87 31c-21-4-32-15-35-29M76 51c22 1 32-8 37-20M58 77c-22-5-34-15-38-31M45 95c18 4 31-1 42-13M31 119c-14-1-23-8-28-20M22 139c17 2 28-2 38-12"
+          />
+          <ellipse
+            cx="45"
+            cy="20"
+            rx="6"
+            ry="13"
+            transform="rotate(-35 45 20)"
+          />
+          <ellipse
+            cx="102"
+            cy="23"
+            rx="6"
+            ry="13"
+            transform="rotate(38 102 23)"
+          />
+          <ellipse
+            cx="28"
+            cy="61"
+            rx="6"
+            ry="13"
+            transform="rotate(-48 28 61)"
+          />
+          <ellipse
+            cx="91"
+            cy="72"
+            rx="6"
+            ry="13"
+            transform="rotate(48 91 72)"
+          />
+          <ellipse
+            cx="12"
+            cy="99"
+            rx="6"
+            ry="13"
+            transform="rotate(-52 12 99)"
+          />
+        </svg>
+        <div class="hero-top">
+          <p class="eyebrow">Thiệp mời cưới</p>
+          <p class="hero-title">Chu Trường</p>
+          <p class="hero-and">&amp;</p>
+          <p class="hero-title"><span class="bride-name">Hồng Gấm</span></p>
+          <p class="hero-date">15 — 16 · 01 · 2027</p>
+        </div>
+        <div>
+          <div class="hero-photo-wrap">
+            <img
+              class="hero-photo"
+              src="image/1797518667603_5701915448216914644_5701915448216914644_8a7a26931d0997cd94d3ffd8e185b553.jpg"
+              alt="Ảnh cưới của cô dâu và chú rể"
+            />
+          </div>
+        </div>
+        <svg
+          class="floral bottom-left"
+          viewBox="0 0 120 160"
+          aria-hidden="true"
+        >
+          <path
+            d="M108 4C83 29 78 60 62 79S29 115 12 154M87 31c-21-4-32-15-35-29M76 51c22 1 32-8 37-20M58 77c-22-5-34-15-38-31M45 95c18 4 31-1 42-13M31 119c-14-1-23-8-28-20M22 139c17 2 28-2 38-12"
+          />
+          <ellipse
+            cx="45"
+            cy="20"
+            rx="6"
+            ry="13"
+            transform="rotate(-35 45 20)"
+          />
+          <ellipse
+            cx="102"
+            cy="23"
+            rx="6"
+            ry="13"
+            transform="rotate(38 102 23)"
+          />
+        </svg>
+      </section>
+
+      <section class="section intro" id="loi-moi">
+        <p class="eyebrow">Save the date</p>
+        <p class="script">Thân mời</p>
+        <h2 class="guest-name">Quý khách</h2>
+        <p class="intro-copy">
+          Gia đình chúng tôi trân trọng kính mời bạn đến dự lễ thành hôn của
+        </p>
+        <p class="couple-names">
+          Chu Trường <span class="names-amp">&amp;</span>
+          <span class="bride-name">Hồng Gấm</span>
+        </p>
+        <p class="intro-copy">
+          Sự hiện diện của bạn là niềm vui và niềm vinh dự của gia đình chúng
+          tôi.
+        </p>
+      </section>
+
+      <section class="section event" id="lich-trinh">
+        <svg class="floral top-right" viewBox="0 0 120 160" aria-hidden="true">
+          <path
+            d="M108 4C83 29 78 60 62 79S29 115 12 154M87 31c-21-4-32-15-35-29M76 51c22 1 32-8 37-20M58 77c-22-5-34-15-38-31M45 95c18 4 31-1 42-13M31 119c-14-1-23-8-28-20"
+          />
+          <ellipse
+            cx="45"
+            cy="20"
+            rx="6"
+            ry="13"
+            transform="rotate(-35 45 20)"
+          />
+          <ellipse
+            cx="102"
+            cy="23"
+            rx="6"
+            ry="13"
+            transform="rotate(38 102 23)"
+          />
+        </svg>
+        <p class="eyebrow">Ngày vui của chúng mình</p>
+        <h2>Lễ thành hôn</h2>
+        <p class="intro-copy">
+          Thân mời bạn đến chung vui cùng gia đình trong ngày đặc biệt này.
+        </p>
+        <div class="event-list">
+          <article class="event-card">
+            <h3>Lễ thành hôn</h3>
+            <p class="event-time">Buổi sáng</p>
+            <p class="event-date">16 · 01 · 2027</p>
+            <p class="event-place">Địa điểm tổ chức lễ<br />Địa chỉ cụ thể</p>
+          </article>
+          <article class="event-card">
+            <h3>Tiệc mừng</h3>
+            <p class="event-time">16:30 · Buổi chiều</p>
+            <p class="event-date">15 · 01 · 2027</p>
+            <p class="event-place">Địa điểm tổ chức tiệc<br />Địa chỉ cụ thể</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section map" id="dia-diem">
+        <p class="eyebrow">Hân hạnh được đón tiếp</p>
+        <h2>Địa điểm tổ chức</h2>
+        <p class="intro-copy">
+          Tên nhà hàng / tư gia<br />Địa chỉ sẽ được cập nhật
+        </p>
+        <div class="map-card">
+          <div class="map-placeholder">
+            Bản đồ địa điểm<br /><small>Thay bằng vị trí Google Maps</small>
+          </div>
+        </div>
+        <a class="map-link" href="#dia-diem">Xem đường đi</a>
+      </section>
+
+      <section class="section gallery" id="album">
+        <p class="eyebrow">Những khoảnh khắc của chúng mình</p>
+        <h2>Album ảnh cưới</h2>
+        <div class="gallery-grid">
+          <img
+            src="image/1797518688301_5701915448216914644_5701915448216914644_a765a9065bb59434ba16000a020828a1.jpg"
+            alt="Khoảnh khắc trong bộ ảnh cưới"
+            loading="lazy"
+          />
+          <img
+            src="image/1797518680690_5701915448216914644_5701915448216914644_cd9739447aa40a888b4b6be719ce6b25.jpg"
+            alt="Khoảnh khắc trong bộ ảnh cưới"
+            loading="lazy"
+          />
+          <img
+            src="image/1797519026649_5701915448216914644_5701915448216914644_0bac219135a1cef29081f905794fc2fe.jpg"
+            alt="Khoảnh khắc trong bộ ảnh cưới"
+            loading="lazy"
+          />
+          <img
+            src="image/1797519026531_5701915448216914644_5701915448216914644_2a5fd5df10543e36bf56414a6725a91a.jpg"
+            alt="Khoảnh khắc trong bộ ảnh cưới"
+            loading="lazy"
+          />
+          <img
+            src="image/1797518700078_5701915448216914644_5701915448216914644_beea2a9dda37e9265375f2a70d84b36a.jpg"
+            alt="Khoảnh khắc trong bộ ảnh cưới"
+            loading="lazy"
+          />
+          <img
+            src="image/1797519083661_5701915448216914644_5701915448216914644_d929f96e580d35a4dd8ca1c9852fafb2.jpg"
+            alt="Khoảnh khắc trong bộ ảnh cưới"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <section class="section thank-you">
+        <p class="eyebrow">With love</p>
+        <h2>Thank you!</h2>
+        <p class="script">Rất hân hạnh được đón tiếp</p>
+        <img
+          class="thank-photo"
+          src="image/1797519144062_5701915448216914644_5701915448216914644_a51056b45f76e647eebc38e3bee59fe7.jpg"
+          alt="Cô dâu và chú rể"
+          loading="lazy"
+        />
+        <p class="footer-note">
+          Cảm ơn bạn đã dành tình cảm và thời gian<br />đến chung vui cùng gia
+          đình chúng mình.
+        </p>
+      </section>
+    </main>
+    <a class="back-top" href="#top" aria-label="Lên đầu trang">↑</a>
+    <audio
+      id="wedding-music"
+      src="video/nhac_new.mp4"
+      preload="auto"
+      loop
+    ></audio>
+    <script>
+      document.body.classList.add("motion-ready");
+      const backTop = document.querySelector(".back-top");
+      const letterForm = document.querySelector("#letter-form");
+      const guestInput = document.querySelector("#guest-input");
+      const invitationPage = document.querySelector(".page");
+      const music = document.querySelector("#wedding-music");
+      let invitationStarted = false;
+      let autoScrollCancelled = false;
+      let autoScrollStarted = false;
+      let autoScrollFrame = null;
+      let metadataFallback = null;
+      let savedScrollBehavior = null;
+
+      function restoreScrollBehavior() {
+        if (savedScrollBehavior === null) return;
+        document.documentElement.style.scrollBehavior = savedScrollBehavior;
+        savedScrollBehavior = null;
+      }
+
+      function stopAutoScroll() {
+        if (!invitationStarted) return;
+        autoScrollCancelled = true;
+        if (autoScrollFrame !== null) {
+          cancelAnimationFrame(autoScrollFrame);
+          autoScrollFrame = null;
+        }
+        if (metadataFallback !== null) {
+          clearTimeout(metadataFallback);
+          metadataFallback = null;
+        }
+        restoreScrollBehavior();
+      }
+
+      function scrollToThankYou(trackEndAt) {
+        if (autoScrollCancelled) return;
+        savedScrollBehavior = document.documentElement.style.scrollBehavior;
+        document.documentElement.style.scrollBehavior = "auto";
+        const startY = window.scrollY;
+        const thankYouTitle = document.querySelector(".thank-you h2");
+        const targetY = Math.max(
+          0,
+          window.scrollY + thankYouTitle.getBoundingClientRect().top,
+        );
+        const startAudioAt = music.currentTime;
+        const remainingTrackTime = Math.max(0.05, trackEndAt - startAudioAt);
+
+        function step() {
+          if (autoScrollCancelled) return;
+          const progress = Math.min(
+            1,
+            Math.max(
+              0,
+              (music.currentTime - startAudioAt) / remainingTrackTime,
+            ),
+          );
+          const easedProgress =
+            progress < 0.9
+              ? progress * (0.91 / 0.9)
+              : 0.91 +
+                0.103 * ((progress - 0.9) / 0.1) -
+                0.013 * Math.pow((progress - 0.9) / 0.1, 2);
+          window.scrollTo(0, startY + (targetY - startY) * easedProgress);
+          if (progress < 1) autoScrollFrame = requestAnimationFrame(step);
+          else {
+            autoScrollFrame = null;
+            restoreScrollBehavior();
+          }
+        }
+
+        autoScrollFrame = requestAnimationFrame(() => step());
+      }
+
+      function startAutoScrollForTrack() {
+        if (autoScrollCancelled || autoScrollStarted) return;
+        if (!Number.isFinite(music.duration) || music.duration <= 0) return;
+        autoScrollStarted = true;
+        if (metadataFallback !== null) {
+          clearTimeout(metadataFallback);
+          metadataFallback = null;
+        }
+        scrollToThankYou(Math.max(0, music.duration - 1.5));
+      }
+
+      window.addEventListener("wheel", stopAutoScroll, { passive: true });
+      window.addEventListener("touchstart", stopAutoScroll, { passive: true });
+      window.addEventListener("keydown", (event) => {
+        if (
+          [
+            "ArrowDown",
+            "ArrowUp",
+            "PageDown",
+            "PageUp",
+            "Home",
+            "End",
+            " ",
+          ].includes(event.key)
+        ) {
+          stopAutoScroll();
+        }
+      });
+      window.addEventListener("pointerdown", (event) => {
+        const scrollbarWidth =
+          window.innerWidth - document.documentElement.clientWidth;
+        if (
+          event.target.closest("a, button") ||
+          (scrollbarWidth > 0 &&
+            event.clientX >= document.documentElement.clientWidth)
+        ) {
+          stopAutoScroll();
+        }
+      });
+      const inviteeFromLink = new URLSearchParams(window.location.search).get(
+        "to",
+      );
+      if (inviteeFromLink) guestInput.value = inviteeFromLink;
+      letterForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const guestName = guestInput.value.trim();
+        if (!guestName) {
+          guestInput.focus();
+          return;
+        }
+        document.querySelectorAll(".guest-name").forEach((name) => {
+          name.textContent = guestName;
+        });
+        const cover = document.querySelector("#envelope-cover");
+        invitationStarted = true;
+        invitationPage.classList.add("is-open");
+        invitationPage.querySelector(".hero").classList.add("in-view");
+        cover.classList.add("is-closing");
+        window.setTimeout(() => cover.remove(), 620);
+        window.scrollTo(0, 0);
+        music.currentTime = 0;
+        music.play().catch(() => {});
+        if (music.readyState >= 1) {
+          startAutoScrollForTrack();
+        } else {
+          music.addEventListener("loadedmetadata", startAutoScrollForTrack, {
+            once: true,
+          });
+          metadataFallback = window.setTimeout(startAutoScrollForTrack, 1200);
+        }
+      });
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("in-view");
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -35px 0px" },
+      );
+      document.querySelectorAll(".page .section").forEach((section) => {
+        section.classList.remove("in-view");
+        revealObserver.observe(section);
+      });
+      window.addEventListener("scroll", () =>
+        backTop.classList.toggle("visible", window.scrollY > 500),
+      );
+    </script>
+  </body>
+</html>
